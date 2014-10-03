@@ -1,1 +1,19 @@
-Welcome to the libesedb wiki!
+libesedb is a library to access the Extensible Storage Engine (ESE) Database File (EDB) format.
+The ESE database format is used in may different applications like Windows Search, Windows Mail, Exchange, Active Directory, etc.
+
+Work in progress:
+* Refactor to allow libesedb handle +10G databases
+* Python-bindings
+
+Planned:
+* Multi-threading support
+* Python 3 support
+
+Also see:
+* [Forensic analysis of the Windows Search database](https://googledrive.com/host/0B3fBvzttpiiSN082cmxsbHB0anc/Forensic%20analysis%20of%20the%20Windows%20Search%20database.pdf)
+* [Extensible Storage Engine (ESE) Database File Knowledge Base](https://github.com/libyal/esedb-kb)
+
+For more information see:
+* [How to build from source](https://github.com/libyal/libesedb/wiki/Building)
+* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSN082cmxsbHB0anc/)
+
