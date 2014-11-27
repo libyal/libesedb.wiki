@@ -1,5 +1,10 @@
 libesedb is a library to access the Extensible Storage Engine (ESE) Database File (EDB) format.
+
 The ESE database format is used in may different applications like Windows Search, Windows Mail, Exchange, Active Directory, etc.
+
+Project information:
+* Status: experimental
+* Licence: LGPLv3+
 
 Work in progress:
 * Refactor to allow libesedb handle +10G databases
@@ -15,5 +20,6 @@ Also see:
 
 For more information see:
 * [How to build from source](https://github.com/libyal/libesedb/wiki/Building)
-* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSN082cmxsbHB0anc/)
+* [Downloads](https://github.com/libyal/libesedb/releases)
+* [Documentation](https://googledrive.com/host/0B3fBvzttpiiSN082cmxsbHB0anc/)
 
