@@ -95,7 +95,7 @@ if( libesedb_file_close(file, &error) != 0 )
 }
 ```
 
-== Retrieving the number of tables ==
+## Retrieving the number of tables
 After opening the file the number of tables can be retrieved using the function:
 ```
 int number_of_tables = 0;
