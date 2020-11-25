@@ -6,7 +6,7 @@ Most of the API functions return 1 if successful or -1 on error.
 
 The close function is an exception since it returns 0 if successful or -1 on error.
 
-More details about the return values for each API function can be found in [libesedb.h](https://github.com/libyal/libesedb/blob/master/include/libesedb.h.in)
+More details about the return values for each API function can be found in [libesedb.h](https://github.com/libyal/libesedb/blob/main/include/libesedb.h.in)
 
 # Examples
 
@@ -115,6 +115,128 @@ if( libesedb_file_close(file, &error) != 0 )
 }
 ```
 
+### Retrieving the number of tables
+
+After opening the file the number of tables can be retrieved using the function:
+
+```
+int number_of_tables = 0;
+
+if( libesedb_file_get_number_of_tables(file, &number_of_files, &error) != 1 )
+{
+    fprintf(stderr, "Unable to retrieve number of tables.\n" );
+
+    libesedb_error_free(&error);
+}
+```
+
+### Retrieving a table
+
+To retrieve a specific table, e.g. the first table (index 0):
+
+```
+libesedb_table_t *table = NULL;
+
+if( libesedb_file_get_table(file, 0, &table, &error) != 1 )
+{
+    fprintf(stderr, "Unable to retrieve table: 0.\n" );
+
+    libesedb_error_free(&error);
+}
+```
+
+The table structure must be freed by calling the libesedb_table_free function.
+
+A table can also be retrieved by name using either libesedb_file_get_table_by_utf8_name or libesedb_file_get_table_by_utf16_name. Note that the library will return the first table that matches the name.
+
+### Retrieving a column
+
+**TODO describe**
+
+```
+libesedb_column_t *column = NULL;
+
+if( libesedb_table_get_column(table, 0, &column, &error) != 1 )
+{
+    fprintf(stderr, "Unable to retrieve column: 0.\n" );
+
+    libesedb_error_free(&error);
+}
+```
+
+The column structure must be freed by calling the libesedb_column_free function.
+
+### Retrieving a record
+
+**TODO describe**
+
+```
+libesedb_record_t *record = NULL;
+
+if( libesedb_table_get_record(table, 0, &record, &error) != 1 )
+{
+    fprintf(stderr, "Unable to retrieve record: 0.\n" );
+
+    libesedb_error_free(&error);
+}
+```
+
+The record structure must be freed by calling the libesedb_record_free function.
+
+### Retrieving a record value
+
+**TODO describe**
+
+```
+uint32_t column_type = 0;
+
+if( libesedb_record_get_column_type(record, 0, &column_type, &error) != 1 )
+{
+    fprintf(stderr, "Unable to retrieve record: 0 column type.\n" );
+
+    libesedb_error_free(&error);
+}
+```
+
+Based on the column type one of the record get value functions can be called e.g. for column type LIBESEDB_COLUMN_TYPE_TEXT either the libesedb_record_get_value_utf8_string or libesedb_record_get_value_utf16_string function can be used. 
+
+```
+uint8_t *string = NULL;
+size_t string_size = 0;
+
+if( libesedb_record_get_value_utf8_string_size(record, 0, &string_size, &error) != 1 )
+{
+    fprintf(stderr, "Unable to retrieve record: 0 string size.\n" );
+
+    libesedb_error_free(&error);
+}
+
+/* Allocate the string */
+
+if( libesedb_record_get_value_utf8_string(record, 0, string, string_size, &error) != 1 )
+{
+    fprintf(stderr, "Unable to retrieve record: 0 string.\n" );
+
+    libesedb_error_free(&error);
+}
+```
+
+### Retrieving an index
+
+**TODO describe**
+
+```
+libesedb_index_t *index = NULL;
+
+if( libesedb_table_get_index(table, 0, &index, &error) != 1 )
+{
+    fprintf(stderr, "Unable to retrieve index: 0.\n" );
+
+    libesedb_error_free(&error);
+}
+```
+
+The index structure must be freed by calling the libesedb_index_free function.
 
 ## Also see
 
