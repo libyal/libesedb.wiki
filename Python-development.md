@@ -25,17 +25,21 @@ Since pyesedb is a wrapper around libesedb it does not have a separate version.
 
 # Open file
 
+## Open a file by path
+
 ```
 esedb_file = pyesedb.file()
 
 esedb_file.open("Windows.edb")
 
+...
+
 esedb_file.close()
 ```
 
-The explicit call to esedb_file.close() is not required.
+The explicit call to esedb_file.close() is not required. Close only must be called once all operations on the file have been completed.
 
-# Open file using a file-like object
+## Open a file using a file-like object
 
 ```
 file_object = open("Windows.edb", "rb")
@@ -44,10 +48,12 @@ esedb_file = pyesedb.file()
 
 esedb_file.open_file_object(file_object)
 
+...
+
 esedb_file.close()
 ```
 
-The explicit call to esedb_file.close() is not required.
+The explicit call to esedb_file.close() is not required. Close only must be called once all operations on the file have been completed and will not close the file-like object itself.
 
 # Also see
 
